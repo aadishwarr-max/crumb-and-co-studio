@@ -659,12 +659,15 @@ def _darker(h, k=0.72):
     return (r * k, g * k, b * k, 1)
 
 
-def draw_caricature(cr, name, x, ground, scale, talk, mood, t, blink, spy):
+def draw_caricature(cr, name, x, ground, scale, talk, mood, t, blink, spy, walk=None):
     skin, hair, shirt = CAST[name][0], CAST[name][1], CAST[name][2]
     s = CAST[name][5] * scale * 0.8
     lanky = 1.18 if name == "Rafi" else 1.0
     bounce = (abs(math.sin(t * 9)) * 12 if talk > 0.05 else math.sin(t * 2 + x) * 3) * s
     tilt = (math.sin(t * 6) * 0.05 if talk > 0.05 else math.sin(t * 1.3 + x) * 0.02)
+    if walk is not None:  # walk cycle: body bobs, head leans into the step
+        bounce = abs(math.sin(walk)) * 16 * s
+        tilt = 0.06
     cr.save()
     cr.translate(x, ground - bounce)
     cr.scale(s, s)
@@ -683,10 +686,14 @@ def draw_caricature(cr, name, x, ground, scale, talk, mood, t, blink, spy):
     cr.save(); cr.scale(1, .2); cr.arc(0, bounce / s / .2, 80, 0, 6.3); cr.restore(); cr.fill()
     # tiny legs + big shoes
     for side in (-1, 1):
+        step = math.sin(walk + (0 if side < 0 else math.pi)) * 26 if walk is not None else 0
+        lift = max(0, math.cos(walk + (0 if side < 0 else math.pi))) * 14 if walk is not None else 0
+        cr.save(); cr.translate(step, -lift)
         cr.rectangle(side * 22 - 11, -80 * lanky, 22, 80 * lanky)
         fill_ol(_c("#4A3F3B"), 5)
-        cr.save(); cr.translate(side * 26, -6); cr.scale(1.6, 1); cr.arc(0, 0, 16, math.pi, 0); cr.restore()
+        cr.save(); cr.translate(side * 26 + 8, -6); cr.scale(1.6, 1); cr.arc(0, 0, 16, math.pi, 0); cr.restore()
         fill_ol(_c("#3B2F2C"), 5)
+        cr.restore()
     # small body
     by = -80 * lanky
     visuals._round_rect(cr, -58, by - 150 * lanky, 116, 155 * lanky, 40)

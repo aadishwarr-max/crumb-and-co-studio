@@ -6,10 +6,6 @@ on:
   schedule:
     - cron: "30 13 * * *"
   workflow_dispatch:
-    inputs:
-      genre:
-        description: "spy, haunted, cricket or exam (empty = next one)"
-        required: false
 permissions:
   contents: write
   pages: write
@@ -29,7 +25,7 @@ jobs:
       - name: One command in, one video out
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python make.py --skit ${{ github.event.inputs.genre }}
+        run: python make.py --film
       - uses: actions/upload-artifact@v4
         with: { name: review, path: review/ }
 

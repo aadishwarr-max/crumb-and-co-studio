@@ -5,14 +5,16 @@ Unscroll: one command in, one short video out (it waits in review/ for your appr
     python make.py --topic "a cassette recorded off the radio"
     python make.py --count 3           # make several episodes in a row
     python make.py --loop              # keep posting on a timer (like the original bot)
+    python make.py --film              # staged short film: characters move, camera moves, VFX
     python make.py --skit              # animated comedy skit (add a genre: spy, haunted, cricket, exam)
     python make.py --no-ai             # never call Gemini
     python make.py --post-last         # post the newest approved episode to Instagram + YouTube
 """
 import argparse
+import random
 import time
 
-from unscroll import generator, poster, settings, skit
+from unscroll import generator, movie, poster, settings, skit
 
 
 def one_skit(client, genre=None):
@@ -20,6 +22,19 @@ def one_skit(client, genre=None):
     print(f"\nComedy skit: {sk['title']} ({sk['genre']})")
     entry = skit.make_skit(sk, client)                          # 03 voices + music + sfx, 04 animation, 05 captions
     return to_review(entry)
+
+
+def one_film(client):
+    made = settings.made_ids()
+    film = next((f for f in movie.FILMS if f["id"] not in made), None)
+    if film is None:
+        if client is None:
+            raise SystemExit("All hand-made films are done. Add GEMINI_API_KEY so the AI writes the next one.")
+        feed = settings.load_feed()["episodes"]
+        film = movie.write_film(client, random.choice(["heist", "spy", "horror", "sports final", "war"]),
+                                feed[-1]["cliff"] if feed else "This is the first film.")
+    print(f"\nFilm: {film['title']}")
+    return to_review(movie.make_film(film, client))           # shots, blocking, camera, VFX, film finish
 
 
 def one(client, topic=None):
@@ -47,6 +62,7 @@ def main():
     ap.add_argument("--no-ai", action="store_true")
     ap.add_argument("--skit", nargs="?", const="", metavar="GENRE",
                     help="make an animated comedy skit instead (spy, haunted, cricket, exam)")
+    ap.add_argument("--film", action="store_true", help="make a staged short film with camera moves and VFX")
     ap.add_argument("--post-last", action="store_true", help="only send the newest episode to Instagram")
     a = ap.parse_args()
     if a.post_last:
@@ -65,7 +81,9 @@ def main():
     posted = 0
     while True:
         for _ in range(a.count):
-            if a.skit is not None:
+            if a.film:
+                one_film(client)
+            elif a.skit is not None:
                 one_skit(client, a.skit or None)
             else:
                 one(client, a.topic)

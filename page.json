@@ -1,0 +1,17 @@
+{
+  "name": "Unscroll",
+  "handle": "@unscroll",
+  "niche": "small glimpses of life before the feed",
+  "voice": "en-IN-NeerjaNeural",
+  "language": "en-US",
+  "font": "BeVietnamPro-Bold.ttf",
+  "accent": "#E8D9C5",
+  "scene_queries": ["coffee cups wooden table", "empty chair morning light", "hand reaching for phone"],
+  "sign_off": "Unscroll. One glimpse a day.",
+  "beats": {
+    "hook": "He left his phone face down and walked out.",
+    "turn": "She didn't follow. She watched it buzz instead.",
+    "glimpse": "Two cups on the table. One still warm.",
+    "cliffhanger": "Then she picked it up."
+  }
+}

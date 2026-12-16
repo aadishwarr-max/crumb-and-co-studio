@@ -1,47 +1,4 @@
 {
- "pending": [
-  {
-   "id": "skit01-operation-mango",
-   "format": "skit",
-   "episode": 4,
-   "title": "Operation Mango",
-   "video": "videos/skit01-operation-mango.mp4",
-   "poster": "videos/skit01-operation-mango.jpg",
-   "caption": "Agent Chintu cracks the case. Sort of. A fictional comedy microdrama. #unscroll #comedy #90skids",
-   "seconds": 71.4,
-   "palette": "lavender",
-   "hook": "Malleswaram, 1998. Someone is stealing Paati's mangoes.",
-   "cliff": "But next morning, there were only ten mangoes.",
-   "voice": "kokoro (5 voices)"
-  },
-  {
-   "id": "skit02-the-last-samosa",
-   "format": "skit",
-   "episode": 4,
-   "title": "The Last Samosa",
-   "video": "videos/skit02-the-last-samosa.mp4",
-   "poster": "videos/skit02-the-last-samosa.jpg",
-   "caption": "Four heroes. One samosa. Zero chance. A fictional comedy microdrama. #unscroll #comedy #desi",
-   "seconds": 55.7,
-   "palette": "peach",
-   "hook": "One samosa. Four hungry people. Only one will survive.",
-   "cliff": "And the dog was not working alone.",
-   "voice": "kokoro (5 voices)"
-  },
-  {
-   "id": "film01-the-last-samosa",
-   "format": "film",
-   "episode": 4,
-   "title": "The Last Samosa",
-   "video": "videos/film01-the-last-samosa.mp4",
-   "poster": "videos/film01-the-last-samosa.jpg",
-   "caption": "Four heroes. One samosa. Zero chance. A fictional comedy microdrama. #unscroll #comedy #desi",
-   "seconds": 68.6,
-   "palette": "butter",
-   "hook": "One samosa. Four hungry people. Only one will survive.",
-   "cliff": "And the dog was not working alone.",
-   "voice": "per-character"
-  }
- ],
+ "pending": [],
  "rejected": []
 }

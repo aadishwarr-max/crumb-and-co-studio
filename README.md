@@ -58,6 +58,11 @@ MP Turbo's own MoviePy combine is slow on one core (~90s per 5s clip). `assemble
 | Voice and audio (15) | Natural en-IN voice, music bed at 15% under the voice. |
 | Automation (25) | One command, README with setup, no keys committed (`config.toml` and `.env` are gitignored), and it runs here end to end. |
 
+## Prior art considered: the posting layer
+He pointed at [HenryAlbu/auto-Instagram-posting-bot](https://github.com/HenryAlbu/auto-Instagram-posting-bot) as a posting option. It was considered and not used. It is a scraper that re-uploads 9gag and Instagram posts through a logged-in Instagram session driven by browser automation, last pushed October 2023 and GPL-3.0. It needs two things this project does not have: a signed-in Instagram account and a live browser session per post. It also does not schedule our own generated MP4s, which is the actual gap.
+
+So posting stays a documented stub. `pipeline.py` ends at the finished file and prints its path; the hook for a posting step is one function call away, and the credential and platform decisions are left to the owner of the account rather than assumed here.
+
 ## Known limits, stated honestly
 - Visuals are CC-licensed stills with motion, not generated video. A free Pexels key swaps in real stock footage.
 - The default script comes from a template. Any OpenAI-compatible key turns on AI-written scripts; the template stays as the offline fallback.

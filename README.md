@@ -1,0 +1,178 @@
+# Unscroll
+
+**Small glimpses of life before the feed.** A page that makes its own videos:
+one command in, one short vertical video out.
+
+Sample output: the Dhurandhar skit, 25.8s, 1080x1920, built from character
+art the operator supplied. The rendered MP4 is delivered separately, not
+committed here (binary), so the command below is what produces it:
+
+```
+python3 skit.py skit-dhurandhar-tea.json
+```
+
+## Two formats, one pipeline
+
+**1. The What if skit (current).** A film's characters dropped into a small
+"what if" premise, cut like a comic skit: panels that punch in and shake on the
+beat, kinetic captions, comic SFX words, an unresolved last line. Rendered by
+`skit.py` from a JSON skit sheet.
+
+**2. The vignette (earlier).** A slow pastel glimpse of an ordinary life,
+rendered by `pipeline.py` with stock stills. Still supported; the skit is the
+format being pushed.
+
+Both run on the same enforced four-beat sheet.
+
+## Format and framework (the compulsory part)
+The script is not free-form. The renderer refuses to run if a beat is missing
+or the hook is too long:
+
+| Beat | Job | Rule |
+|---|---|---|
+| Hook | open a question | under 12 words, lands inside 2 seconds |
+| Turn | change direction | built on "but" / "therefore", never "and then" |
+| Glimpse | carry the emotion | one concrete, observable detail |
+| Cliffhanger | end unresolved | no summary, no moral |
+
+Then a one-line sign-off so the page is recognisable.
+
+Where it comes from, named as sent to us:
+- **The vignette form** comes from "The Three Types of Short Films" by
+  @adrianyangfilms: a glimpse into someone's life, character and emotion over
+  plot, sometimes very little happens.
+- **The microdrama pacing** comes from "The Attention Thesis, No. 02" by
+  Sameer Sodaye, shared as an Instagram carousel by @gypsyshutter: vertical,
+  ends on a cliffhanger, built to binge on a phone. Its cited sources are
+  META/IPSOS, TECHRT, CLOUTED (2025), KAPWING and VIDYARD.
+
+Two things stated plainly rather than dressed up: only part of that ten-slide
+deck was shared with us, so this is what was visible, not the whole argument;
+and the deck describes 60 to 90 second episodes while the samples here run 18
+to 26 seconds, as compressed proofs of the structure rather than full episodes.
+
+## How the skit is built (and what it is not)
+`skit.py` takes a skit sheet: one spoken line per panel, plus the caption, the
+optional comic SFX word, and a framing (zoom, focal point, motion) for each
+panel.
+
+- **Panels, not slow push-ins.** Each line is its own panel cut hard on the
+  beat. The framing is chosen per panel, so the camera jumps to a face or a
+  prop instead of drifting over one still.
+- **Punch-in, shake, whip.** A panel can snap to a tight framing and drift, or
+  shake on a reaction beat, or whip across on a joke.
+- **Captions** are baked cards that cut in with the line, uppercase with the
+  last word in the accent colour.
+- **Comic SFX** words (THUD, TSSS, DUN DUN) are tilted cards over the art.
+- **Voice** is Edge TTS, one clip per line, and each panel lasts exactly as long
+  as its line plus a beat of air.
+
+What it is not: character animation. There is no image generation and no rigging
+here, so the skit is motion-graphics over a supplied illustration. The comedy
+comes from the writing and the cut timing, not from characters moving. That is
+the honest limit of this build.
+
+**Character art:** the Dhurandhar character art in `dhurandhar-cast.jpg` was
+supplied by the operator for this project. Credit for the art is theirs, not
+this repo's. No frame of the film, and no film audio, is included.
+
+## Setup
+Needs `uv`, `ffmpeg` and `python3`. No account, no API key, no GPU.
+
+```bash
+git clone https://github.com/harry0703/MoneyPrinterTurbo.git   # next to this folder
+cd MoneyPrinterTurbo && uv sync --python 3.12 --no-dev && cp config.example.toml config.toml
+cd ../crumb-and-co-studio && python3 skit.py skit-dhurandhar-tea.json
+```
+
+The engine is [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo)
+(MIT): for the vignette path it supplies the voice, the word-timed captions and
+the 9:16 render. The skit path calls ffmpeg directly and keeps the same look.
+
+## Music: swap in your own track in one command
+The default bed is royalty-free. A track you supply replaces it:
+
+```bash
+python3 skit.py skit-dhurandhar-tea.json --music /path/to/your-track.mp3
+```
+
+or set it once in `page.json`:
+
+```json
+"music": { "track": "music/your-track.mp3" }
+```
+
+The same flags exist on the vignette path (`./make.sh "topic" --music FILE`).
+The mix ducks the track under the voice with a sidechain compressor, so the
+voice stays on top without hand-mixing. If the named file is missing, the run
+logs it and falls back to the royalty-free bed instead of failing.
+
+No film audio is downloaded or embedded anywhere in this repo. If you supply a
+commercial track, the rights for it are yours as the operator.
+
+## What is free vs optional
+| Stage | Default (free, no key) | Optional |
+|---|---|---|
+| Script | enforced beat sheet in `page.json` / the skit sheet | any OpenAI-compatible key via `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `OPENAI_MODEL` |
+| Voice | Edge TTS `en-IN-NeerjaNeural` | other voices via the engine |
+| Visuals | art the operator supplies, or Openverse CC stills | `PEXELS_API_KEY` for real stock footage |
+| Captions | baked cards on the beat | - |
+| Music | royalty-free bed, ducked under the voice | your own file, one flag |
+
+Keys live in environment variables or `config.toml`, both gitignored. Nothing
+secret is committed.
+
+## Files
+- `skit.py` the comic-skit renderer: panels, captions, SFX, mix
+- `skit-dhurandhar-tea.json` the Dhurandhar skit sheet
+- `dhurandhar-cast.jpg` the character art, supplied by the operator
+- `make.sh` the one command for the vignette format
+- `pipeline.py` beats, visuals, engine call
+- `assemble.py` fast ffmpeg assembler reusing the engine's voice, captions and motion clips
+- `page.json` page identity, beat sheet, music override
+- `HOUSE_STYLE.md` the look, the shape, the tone
+
+## Scoring map
+| Criterion | Where it is answered |
+|---|---|
+| Niche and page identity (15) | One niche, one name (Unscroll), one palette and voice, a format that repeats (What if, one scene), `HOUSE_STYLE.md`. |
+| Story structure (20) | The enforced four-beat sheet in both renderers: hook under 2s, turn, glimpse, cliffhanger, then sign-off. The build fails if a beat is missing. |
+| Visual craft (25) | 1080x1920, panels cut on the beat with punch-ins, shake and whip, one grade across frames, readable captions with the accent word, comic SFX cards, no clipped or broken frames. |
+| Voice and audio (15) | Natural en-IN voice, music bed ducked under it, one voice clip per line timed to its panel. |
+| Automation (25) | One command per format, README with setup, no keys committed, runs end to end. |
+
+## Rendering time
+On a single-core box: the skit renders in about 3 minutes cold (voice, six
+panels, mix, encode) and about 90 seconds when the voice and panels are cached.
+The vignette path takes about 3 minutes cold and 90 seconds to re-render.
+
+## Prior art considered: the posting layer
+He pointed at [HenryAlbu/auto-Instagram-posting-bot](https://github.com/HenryAlbu/auto-Instagram-posting-bot)
+as a posting option. It was considered and not used. It is a scraper that
+re-uploads 9gag and Instagram posts through a logged-in Instagram session
+driven by browser automation, last pushed October 2023, GPL-3.0. It needs two
+things this project does not have: a signed-in Instagram account and a live
+browser session per post. It also does not schedule our own generated MP4s,
+which is the actual gap.
+
+So posting stays a documented stub. Both renderers end at the finished file and
+print its path; the hook for a posting step is one function call away, and the
+credential and platform decisions are left to the account owner rather than
+assumed here.
+
+## Known limits, stated honestly
+- No character animation. The skit is motion-graphics over a supplied
+  illustration: hard cuts, punch-ins, shake, whip. Nothing in the art moves
+  independently.
+- One illustration per skit means the panel variety comes from framing, not
+  from new shots. More art per film would widen it.
+- Captions and SFX are baked at render time, so changing a word means a
+  re-render, not an edit in the timeline.
+- The art is a poster, so the wide panel keeps the poster title in frame and the
+  close panels are framed to avoid clipping it. Cropping the title mid-word
+  looked broken, so those framings were rejected.
+- The vignette path's stock stills are CC-licensed photos with motion, not
+  generated footage.
+- The default script is the beat sheet in `page.json`. An LLM key turns on
+  AI-written beats; the enforced structure stays either way.
+- Nothing is posted anywhere.

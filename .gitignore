@@ -1,0 +1,9 @@
+# secrets and local state
+config.toml
+.env
+.venv/
+work/
+out/
+__pycache__/
+*.pyc
+MoneyPrinterTurbo/

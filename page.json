@@ -1,0 +1,11 @@
+{
+  "name": "Crumb & Co.",
+  "handle": "@crumbandco",
+  "niche": "One zero-maida bake a day, from a Bangalore home bakery",
+  "voice": "en-IN-NeerjaNeural",
+  "language": "en-US",
+  "cta": "Follow Crumb and Co for tomorrow's bake.",
+  "font": "BeVietnamPro-Bold.ttf",
+  "accent": "#F2C14E",
+  "scene_queries": ["sourdough bread loaf", "bread baking oven", "flour dough hands"]
+}

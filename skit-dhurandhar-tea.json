@@ -1,0 +1,83 @@
+{
+  "slug": "dhurandhar-what-if-tea",
+  "pad": 0.3,
+  "lines": [
+    {
+      "say": "What if the man they were hunting came home for tea?",
+      "caption": "What if he came home for tea?",
+      "panel": 0
+    },
+    {
+      "say": "Boots by the door. Rifle on the wall.",
+      "caption": "Rifle on the wall",
+      "sfx": "THUD",
+      "panel": 1
+    },
+    {
+      "say": "Two cups on the table. One of them still warm.",
+      "caption": "Two cups. One warm.",
+      "panel": 2
+    },
+    {
+      "say": "He asks, very politely, who else is home.",
+      "caption": "Who else is home?",
+      "panel": 3
+    },
+    {
+      "say": "Nobody answers. The kettle does.",
+      "caption": "Nobody answers.",
+      "sfx": "TSSS",
+      "panel": 4
+    },
+    {
+      "say": "Then the second chair moves.",
+      "caption": "Then the chair moves",
+      "sfx": "DUN DUN",
+      "panel": 5
+    }
+  ],
+  "panels": [
+    {
+      "art": "dhurandhar-cast.jpg",
+      "zoom": 1.0,
+      "fx": 0.5,
+      "fy": 0.5,
+      "motion": "punch"
+    },
+    {
+      "art": "dhurandhar-cast.jpg",
+      "zoom": 1.9,
+      "fx": 0.37,
+      "fy": 0.68,
+      "motion": "punch"
+    },
+    {
+      "art": "dhurandhar-cast.jpg",
+      "zoom": 2.1,
+      "fx": 0.24,
+      "fy": 0.5,
+      "motion": "punch"
+    },
+    {
+      "art": "dhurandhar-cast.jpg",
+      "zoom": 2.0,
+      "fx": 0.45,
+      "fy": 0.4,
+      "motion": "shake"
+    },
+    {
+      "art": "dhurandhar-cast.jpg",
+      "zoom": 2.1,
+      "fx": 0.62,
+      "fy": 0.38,
+      "motion": "whip"
+    },
+    {
+      "art": "dhurandhar-cast.jpg",
+      "zoom": 2.1,
+      "fx": 0.75,
+      "fy": 0.46,
+      "motion": "punch"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+ "page": "Unscroll",
+ "tagline": "Microdramas from before the feed",
+ "episodes": [
+  {
+   "id": "ep01-the-hallway-phone",
+   "episode": 1,
+   "title": "The Hallway Phone",
+   "video": "videos/ep01-the-hallway-phone.mp4",
+   "poster": "videos/ep01-the-hallway-phone.jpg",
+   "caption": "Nobody ever called for me. Until that evening. Episode 1 of Summer of '98. A fictional microdrama. #unscroll #microdrama #90skids",
+   "seconds": 46.0,
+   "palette": "peach",
+   "hook": "In 1998, our whole street shared one secret. Our phone.",
+   "cliff": "A voice whispered: don't tell your brother. Terrace. Seven o'clock.",
+   "voice": "kokoro"
+  },
+  {
+   "id": "ep02-seven-oclock",
+   "episode": 2,
+   "title": "Seven O'Clock",
+   "video": "videos/ep02-seven-oclock.mp4",
+   "poster": "videos/ep02-seven-oclock.jpg",
+   "caption": "The voice on the phone was the last person I expected. Episode 2 of Summer of '98. A fictional microdrama. #unscroll #microdrama #powercut",
+   "seconds": 46.5,
+   "palette": "lavender",
+   "hook": "At seven sharp, the whole street went dark.",
+   "cliff": "Then Chintu pointed at the sky. Someone was flying a kite. In the dark.",
+   "voice": "kokoro"
+  },
+  {
+   "id": "ep03-the-night-kite",
+   "episode": 3,
+   "title": "The Night Kite",
+   "video": "videos/ep03-the-night-kite.mp4",
+   "poster": "videos/ep03-the-night-kite.jpg",
+   "caption": "A kite in the dark, and a letter nobody expected. Episode 3 of Summer of '98. A fictional microdrama. #unscroll #microdrama #kites",
+   "seconds": 45.0,
+   "palette": "butter",
+   "hook": "Nobody flies a kite at night. Somebody was.",
+   "cliff": "But the letter had a second page. And it wasn't for me. It was for Paati.",
+   "voice": "kokoro"
+  }
+ ]
+}

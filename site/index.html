@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unscroll · microdramas from before the feed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital@0;1&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#FBF6F1; --ink:#4E4440; --soft:#8C7F79; --peach:#F4C7B3; --lav:#D9D3EE; --mint:#CFEBDF; --line:#EADFD7; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:var(--bg); color:var(--ink); font-family:Inter, system-ui, sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:rgba(251,246,241,.92); backdrop-filter:blur(8px);
+           border-bottom:1px solid var(--line); padding:14px 20px; display:flex; align-items:baseline; gap:12px; }
+  header h1 { font-family:"Crimson Text", serif; font-style:italic; font-weight:400; font-size:28px; }
+  header p { color:var(--soft); font-size:13px; }
+  header .timer { margin-left:auto; font-size:12px; color:var(--soft); }
+  .about { max-width:420px; margin:28px auto 8px; padding:0 20px; font-size:14px; line-height:1.6; color:var(--soft); }
+  .about b { color:var(--ink); font-weight:600; }
+  .feed { max-width:420px; margin:0 auto; padding:16px 20px 40px; display:flex; flex-direction:column; gap:36px; }
+  .ep { background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+  .ep video { width:100%; aspect-ratio:9/16; display:block; background:var(--peach); }
+  .ep .meta { padding:14px 16px 18px; }
+  .ep .no { font-size:11px; letter-spacing:.12em; color:var(--soft); text-transform:uppercase; }
+  .ep h2 { font-family:"Crimson Text", serif; font-weight:400; font-size:26px; margin:2px 0 6px; }
+  .ep .cap { font-size:14px; line-height:1.5; }
+  .ep .next { margin-top:10px; font-size:13px; color:var(--soft); font-style:italic; font-family:"Crimson Text", serif; font-size:17px; }
+  .end { text-align:center; padding:40px 20px 80px; }
+  .end h3 { font-family:"Crimson Text", serif; font-weight:400; font-size:30px; margin-bottom:8px; }
+  .end p { color:var(--soft); font-size:14px; line-height:1.6; max-width:320px; margin:0 auto; }
+  .breath { width:120px; height:120px; border-radius:50%; margin:28px auto; background:radial-gradient(circle, var(--peach), var(--lav));
+            animation:breathe 10s ease-in-out infinite; }  /* 6 breaths a minute */
+  @keyframes breathe { 0%,100% { transform:scale(.7); opacity:.7 } 50% { transform:scale(1); opacity:1 } }
+  .breath + small { color:var(--soft); font-size:12px; }
+  footer { text-align:center; font-size:12px; color:var(--soft); padding:0 20px 40px; }
+  footer a { color:var(--soft); }
+</style>
+</head>
+<body>
+<header>
+  <h1>unscroll</h1>
+  <p>microdramas from before the feed</p>
+  <span class="timer" id="timer"></span>
+</header>
+
+<section class="about">
+  <b>One short episode a day.</b> Same street, same family, same summer of 1998.
+  Every episode ends on a cliffhanger, and every episode ends by asking you to look up.
+  No likes, no counts, no endless feed. Tap a video for sound.
+</section>
+
+<main class="feed" id="feed"></main>
+
+<section class="end">
+  <h3>That's today's episode.</h3>
+  <p>The feed ends here, on purpose. Take one slow breath with the circle, then go find someone to talk to.</p>
+  <div class="breath"></div>
+  <small>breathe in as it grows, out as it shrinks</small>
+</section>
+
+<footer>Every video here was written, voiced, drawn and captioned by the Unscroll pipeline. A fictional microdrama. ·
+  <a href="https://github.com/aadishwarr-max/unscroll">source</a></footer>
+
+<script>
+  const started = Date.now();
+  setInterval(() => {
+    const m = Math.floor((Date.now() - started) / 60000);
+    document.getElementById("timer").textContent = m < 1 ? "" : `you've been here ${m} min`;
+  }, 15000);
+
+  fetch("feed.json").then(r => r.json()).then(feed => {
+    const box = document.getElementById("feed");
+    feed.episodes.slice().reverse().forEach(ep => {
+      const el = document.createElement("article");
+      el.className = "ep";
+      el.innerHTML = `
+        <video src="${ep.video}" poster="${ep.poster}" playsinline muted loop preload="metadata"></video>
+        <div class="meta">
+          <div class="no">Episode ${String(ep.episode).padStart(2, "0")} · ${ep.seconds}s</div>
+          <h2></h2><p class="cap"></p><p class="next"></p>
+        </div>`;
+      el.querySelector("h2").textContent = ep.title;
+      el.querySelector(".cap").textContent = ep.caption;
+      el.querySelector(".next").textContent = "Left off at: " + ep.cliff;
+      const v = el.querySelector("video");
+      v.addEventListener("click", () => { v.muted = !v.muted; v.play(); });
+      box.appendChild(el);
+    });
+    // play only the video on screen
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play() : e.target.pause()), { threshold: .6 });
+    document.querySelectorAll("video").forEach(v => io.observe(v));
+  });
+</script>
+</body>
+</html>

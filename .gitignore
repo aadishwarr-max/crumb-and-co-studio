@@ -1,6 +1,8 @@
-images
-.idea/
+.env
+models/
 __pycache__/
-filesCheck.txt
+*.pyc
+*.wav
 filesDict.json
-instagram-scraper.log
+filesCheck.txt
+images/

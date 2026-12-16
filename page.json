@@ -1,1 +1,43 @@
-
+{
+  "name": "Unscroll",
+  "handle": "@unscroll",
+  "niche": "What if, in one scene: Indian film characters in original what-if shorts",
+  "format": "what-if",
+  "series": "What If, One Scene",
+  "voice": "en-IN-NeerjaNeural",
+  "language": "en-US",
+  "font": "BeVietnamPro-Bold.ttf",
+  "accent": "#E8D9C5",
+  "scene_queries": [
+    "smartphone lying on table",
+    "two coffee cups table",
+    "hand reaching phone"
+  ],
+  "art": {
+    "dir": "art",
+    "framings": [
+      {
+        "zoom": 1.0,
+        "focus_y": 0.5
+      },
+      {
+        "zoom": 1.55,
+        "focus_y": 0.0
+      },
+      {
+        "zoom": 2.1,
+        "focus_y": 0.35
+      }
+    ]
+  },
+  "music": {
+    "track": ""
+  },
+  "sign_off": "Unscroll. What if, one scene a day.",
+  "beats": {
+    "hook": "What if the man they were hunting came home?",
+    "turn": "But the tea was already poured. Two cups, not one.",
+    "glimpse": "His rifle against the wall. His boots still by the door.",
+    "cliffhanger": "Then the second chair moved."
+  }
+}

@@ -79,10 +79,15 @@ def main():
     settings.save_pending(p)
 
     if approved:
+        # always push to the one Unscroll repo, whatever this folder was cloned from
+        url = f"https://github.com/{settings.GITHUB_REPO}.git"
+        if not os.environ.get("GITHUB_ACTIONS"):
+            if git("remote", "set-url", "origin", url) != 0:
+                git("remote", "add", "origin", url)
         git("add", "site", "review/pending.json")
         git("commit", "-m", "Approved: " + ", ".join(e["title"] for e in approved))
         if not a.no_push:
-            if git("push") == 0:
+            if git("push", "-u", "origin", "HEAD") == 0:
                 print("\nPushed to GitHub. GitHub Actions will publish the page and post it.")
             else:
                 print("\nPush failed. Check your GitHub login, then run: git push")

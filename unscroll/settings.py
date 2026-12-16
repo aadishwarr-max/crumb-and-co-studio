@@ -51,6 +51,9 @@ YT_CLIENT_ID = os.environ.get("YT_CLIENT_ID", "")
 YT_CLIENT_SECRET = os.environ.get("YT_CLIENT_SECRET", "")
 YT_REFRESH_TOKEN = os.environ.get("YT_REFRESH_TOKEN", "")
 
+# Every approved video is pushed to this one repo
+GITHUB_REPO = os.environ.get("GITHUB_REPO", "aadishwarr-max/unscroll")
+
 REVIEW_DIR = os.path.join(ROOT, "review")  # new videos wait here for your approval
 PENDING_FILE = os.path.join(REVIEW_DIR, "pending.json")
 SITE_DIR = os.path.join(ROOT, "site")

@@ -102,6 +102,11 @@ Other commands:
 
 No secrets are in the repo.
 
+## One repo for every video, and YouTube posting
+
+- **One repo.** Every approved video is pushed to `aadishwarr-max/unscroll` (`GITHUB_REPO` in `unscroll/settings.py`). `approve.py` points `origin` at it before pushing, and the daily GitHub run commits to the same repo.
+- **YouTube Shorts, automatic.** Do the one-time setup with `python scripts/youtube_auth.py CLIENT_ID CLIENT_SECRET`, then add the three `YT_*` values as GitHub Secrets. After that, every approved video is uploaded as a public Short (category: Comedy) by GitHub Actions. You can also run `python make.py --post-last` yourself.
+
 ## Files
 
 | Path | What it does |

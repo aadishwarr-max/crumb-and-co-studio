@@ -72,8 +72,9 @@ here, so the skit is motion-graphics over a supplied illustration. The comedy
 comes from the writing and the cut timing, not from characters moving. That is
 the honest limit of this build.
 
-**Character art:** the Dhurandhar character art in `dhurandhar-cast.jpg` was
-supplied by the operator for this project. Credit for the art is theirs, not
+**Character art:** the Dhurandhar character art was supplied by the operator
+for this project. It is not committed here (binary, delivered separately): drop
+it in as `dhurandhar-cast.jpg` next to `skit.py` before running the command. Credit for the art is theirs, not
 this repo's. No frame of the film, and no film audio, is included.
 
 ## Setup
@@ -125,7 +126,7 @@ secret is committed.
 ## Files
 - `skit.py` the comic-skit renderer: panels, captions, SFX, mix
 - `skit-dhurandhar-tea.json` the Dhurandhar skit sheet
-- `dhurandhar-cast.jpg` the character art, supplied by the operator
+- `dhurandhar-cast.jpg` the character art, supplied by the operator (add it here; delivered separately)
 - `make.sh` the one command for the vignette format
 - `pipeline.py` beats, visuals, engine call
 - `assemble.py` fast ffmpeg assembler reusing the engine's voice, captions and motion clips

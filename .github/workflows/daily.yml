@@ -1,0 +1,63 @@
+# Every day at 7 pm IST (or "Run workflow"): make one new video, then WAIT for your approval.
+# One-time setup: Settings > Environments > New environment "approval" > Required reviewers: you.
+# GitHub emails you; open the run, watch the video (artifact "review"), click Approve, and it publishes.
+name: Daily video (with approval)
+on:
+  schedule:
+    - cron: "30 13 * * *"
+  workflow_dispatch:
+    inputs:
+      genre:
+        description: "spy, haunted, cricket or exam (empty = next one)"
+        required: false
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libcairo2
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with: { path: models, key: kokoro-v1 }
+      - run: python scripts/get_voice.py
+      - name: One command in, one video out
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python make.py --skit ${{ github.event.inputs.genre }}
+      - uses: actions/upload-artifact@v4
+        with: { name: review, path: review/ }
+
+  publish:
+    needs: make
+    runs-on: ubuntu-latest
+    environment: approval   # pauses here until you click Approve
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get install -y libcairo2 && pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: { name: review, path: review/ }
+      - name: Approve, commit and push to GitHub
+        run: |
+          git config user.name "unscroll-bot"
+          git config user.email "unscroll-bot@users.noreply.github.com"
+          python approve.py --yes
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - uses: actions/deploy-pages@v4
+      - name: Post to Instagram Reels and YouTube Shorts (if keys are set)
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          PUBLIC_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+        run: python make.py --post-last

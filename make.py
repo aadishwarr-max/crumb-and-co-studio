@@ -1,29 +1,41 @@
 """
-Unscroll: one command in, one short video out.
+Unscroll: one command in, one short video out (it waits in review/ for your approval).
 
     python make.py                     # next episode: topic -> script -> voice -> visuals -> captions -> posted
     python make.py --topic "a cassette recorded off the radio"
     python make.py --count 3           # make several episodes in a row
     python make.py --loop              # keep posting on a timer (like the original bot)
+    python make.py --skit              # animated comedy skit (add a genre: spy, haunted, cricket, exam)
     python make.py --no-ai             # never call Gemini
-    python make.py --post-last         # send the newest episode to Instagram (after the site is live)
+    python make.py --post-last         # post the newest approved episode to Instagram + YouTube
 """
 import argparse
 import time
 
-from unscroll import generator, poster, settings
+from unscroll import generator, poster, settings, skit
+
+
+def one_skit(client, genre=None):
+    sk = skit.next_skit(client, genre)                          # 01 topic + 02 script (comedy)
+    print(f"\nComedy skit: {sk['title']} ({sk['genre']})")
+    entry = skit.make_skit(sk, client)                          # 03 voices + music + sfx, 04 animation, 05 captions
+    return to_review(entry)
 
 
 def one(client, topic=None):
     story = generator.next_episode(client, topic)              # 01 topic + 02 script
     print(f"\nEpisode {story['episode']}: {story['title']}")
     entry = generator.make_video(story, client)                 # 03 voice, 04 visuals, 05 captions
-    poster.to_page(entry)                                       # 06 posted (web page)
-    try:
-        entry["instagram_id"] = poster.to_instagram(entry)      # 06 posted (Instagram, optional)
-    except Exception as e:
-        print(f"  Instagram post failed: {e}")
-    print(f"  done: site/{entry['video']} ({entry['seconds']} s, voice: {entry['voice']})")
+    return to_review(entry)
+
+
+def to_review(entry):
+    """06 waits for you: nothing is pushed or posted until you approve it."""
+    p = settings.load_pending()
+    p["pending"] = [e for e in p["pending"] if e["id"] != entry["id"]] + [entry]
+    settings.save_pending(p)
+    print(f"  ready for review: review/{entry['id']}.mp4 ({entry['seconds']} s)")
+    print("  watch it, then run: python approve.py")
     return entry
 
 
@@ -33,19 +45,30 @@ def main():
     ap.add_argument("--count", type=int, default=1)
     ap.add_argument("--loop", action="store_true", help="post every POST_INTERVAL_SECONDS")
     ap.add_argument("--no-ai", action="store_true")
+    ap.add_argument("--skit", nargs="?", const="", metavar="GENRE",
+                    help="make an animated comedy skit instead (spy, haunted, cricket, exam)")
     ap.add_argument("--post-last", action="store_true", help="only send the newest episode to Instagram")
     a = ap.parse_args()
     if a.post_last:
-        poster.to_instagram(settings.load_feed()["episodes"][-1])
+        last = settings.load_feed()["episodes"][-1]
+        for post in (poster.to_instagram, poster.to_youtube):
+            try:
+                post(last)
+            except Exception as e:
+                print(f"  {post.__name__} failed: {e}")
         return
     settings.NO_AI = a.no_ai
+    settings.VIDEO_DIR = settings.REVIEW_DIR  # render into review/, approve.py moves it to site/
     client = generator.gemini_client()
     print(f"{settings.PAGE_NAME}: {'Gemini on' if client else 'no API key, using the hand-written season'}")
 
     posted = 0
     while True:
         for _ in range(a.count):
-            one(client, a.topic)
+            if a.skit is not None:
+                one_skit(client, a.skit or None)
+            else:
+                one(client, a.topic)
             posted += 1
         if not a.loop or posted >= settings.POST_LIMIT:
             break

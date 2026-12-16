@@ -46,6 +46,13 @@ PUBLIC_BASE_URL = os.environ.get("PUBLIC_BASE_URL", "")  # where site/ is hosted
 POST_INTERVAL_SECONDS = int(os.environ.get("POST_INTERVAL_SECONDS", "86400"))
 POST_LIMIT = int(os.environ.get("POST_LIMIT", "1"))
 
+# YouTube Shorts (optional): OAuth client + refresh token with the youtube.upload scope
+YT_CLIENT_ID = os.environ.get("YT_CLIENT_ID", "")
+YT_CLIENT_SECRET = os.environ.get("YT_CLIENT_SECRET", "")
+YT_REFRESH_TOKEN = os.environ.get("YT_REFRESH_TOKEN", "")
+
+REVIEW_DIR = os.path.join(ROOT, "review")  # new videos wait here for your approval
+PENDING_FILE = os.path.join(REVIEW_DIR, "pending.json")
 SITE_DIR = os.path.join(ROOT, "site")
 VIDEO_DIR = os.path.join(SITE_DIR, "videos")
 FEED_FILE = os.path.join(SITE_DIR, "feed.json")
@@ -63,6 +70,21 @@ def save_feed(feed):
     json.dump(feed, open(FEED_FILE, "w", encoding="utf8"), indent=1, ensure_ascii=False)
 
 
+def load_pending():
+    try:
+        return json.load(open(PENDING_FILE, encoding="utf8"))
+    except Exception:
+        return {"pending": [], "rejected": []}
+
+
+def save_pending(p):
+    os.makedirs(REVIEW_DIR, exist_ok=True)
+    json.dump(p, open(PENDING_FILE, "w", encoding="utf8"), indent=1, ensure_ascii=False)
+
+
 def made_ids():
-    """Duplicate check, like filesCheck.txt in the original bot."""
-    return {e["id"] for e in load_feed()["episodes"]}
+    """Duplicate check, like filesCheck.txt in the original bot:
+    posted, waiting for review, or rejected."""
+    p = load_pending()
+    return ({e["id"] for e in load_feed()["episodes"]}
+            | {e["id"] for e in p["pending"]} | set(p["rejected"]))

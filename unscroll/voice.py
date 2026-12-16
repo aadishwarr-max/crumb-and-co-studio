@@ -16,7 +16,7 @@ SR = 24000
 _kokoro = None
 
 
-def _gemini(client, line):
+def _gemini(client, line, voice_name=None):
     from google.genai import types
     resp = client.models.generate_content(
         model=settings.GEMINI_TTS_MODEL,
@@ -26,7 +26,7 @@ def _gemini(client, line):
             response_modalities=["AUDIO"],
             speech_config=types.SpeechConfig(
                 voice_config=types.VoiceConfig(
-                    prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=settings.GEMINI_VOICE)
+                    prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=voice_name or settings.GEMINI_VOICE)
                 )
             ),
         ),
@@ -45,13 +45,13 @@ def _local(line):
     return audio.astype(np.float32)
 
 
-def speak(line, client=None):
+def speak(line, client=None, gemini_voice=None):
     """Returns (float32 audio at 24 kHz, engine name) or (None, None)."""
     if not line:
         return None, None
     if client is not None:
         try:
-            return _gemini(client, line), "gemini"
+            return _gemini(client, line, gemini_voice), "gemini"
         except Exception as e:
             print(f"    Gemini voice failed ({e}); using the local voice.")
     if os.path.exists(settings.KOKORO_MODEL):

@@ -52,3 +52,31 @@ def to_instagram(entry):
     res = _post(f"{GRAPH}/{settings.IG_USER_ID}/media_publish", {"creation_id": box["id"], "access_token": tok})
     print(f"  Instagram: published reel {res.get('id')}")
     return res.get("id")
+
+
+def to_youtube(entry):
+    """Uploads the episode as a YouTube Short (YouTube Data API v3).
+    Needs YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN (youtube.upload scope)."""
+    if not (settings.YT_CLIENT_ID and settings.YT_CLIENT_SECRET and settings.YT_REFRESH_TOKEN):
+        print("  YouTube: skipped (YT_CLIENT_ID, YT_CLIENT_SECRET or YT_REFRESH_TOKEN not set)")
+        return None
+    import os
+    tok = _post("https://oauth2.googleapis.com/token", {
+        "client_id": settings.YT_CLIENT_ID, "client_secret": settings.YT_CLIENT_SECRET,
+        "refresh_token": settings.YT_REFRESH_TOKEN, "grant_type": "refresh_token"})["access_token"]
+    meta = json.dumps({
+        "snippet": {"title": f"{entry['title']} | Unscroll #Shorts"[:100],
+                    "description": entry["caption"], "categoryId": "23"},  # 23 = Comedy
+        "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False},
+    }).encode()
+    video = open(os.path.join(settings.VIDEO_DIR, os.path.basename(entry["video"])), "rb").read()
+    b = "unscrollboundary"
+    body = (f"--{b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n").encode() + meta + \
+           (f"\r\n--{b}\r\nContent-Type: video/mp4\r\n\r\n").encode() + video + f"\r\n--{b}--\r\n".encode()
+    req = urllib.request.Request(
+        "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=multipart&part=snippet,status",
+        data=body, method="POST",
+        headers={"Authorization": f"Bearer {tok}", "Content-Type": f"multipart/related; boundary={b}"})
+    res = json.load(urllib.request.urlopen(req, timeout=300))
+    print(f"  YouTube: uploaded https://youtube.com/shorts/{res.get('id')}")
+    return res.get("id")

@@ -6,3 +6,7 @@ __pycache__/
 filesDict.json
 filesCheck.txt
 images/
+review/*.mp4
+review/*.jpg
+review/*.wav
+*.tmp.mp4

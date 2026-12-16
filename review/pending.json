@@ -27,6 +27,20 @@
    "hook": "One samosa. Four hungry people. Only one will survive.",
    "cliff": "And the dog was not working alone.",
    "voice": "kokoro (5 voices)"
+  },
+  {
+   "id": "film01-the-last-samosa",
+   "format": "film",
+   "episode": 4,
+   "title": "The Last Samosa",
+   "video": "videos/film01-the-last-samosa.mp4",
+   "poster": "videos/film01-the-last-samosa.jpg",
+   "caption": "Four heroes. One samosa. Zero chance. A fictional comedy microdrama. #unscroll #comedy #desi",
+   "seconds": 68.6,
+   "palette": "butter",
+   "hook": "One samosa. Four hungry people. Only one will survive.",
+   "cliff": "And the dog was not working alone.",
+   "voice": "per-character"
   }
  ],
  "rejected": []

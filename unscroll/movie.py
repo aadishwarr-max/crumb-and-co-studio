@@ -342,7 +342,7 @@ def make_film(film, client=None):
             positions[name] = (x, ground)
         if holder in positions:
             hx, hy = positions[holder]
-            draw_samosa(cr, hx + 50, hy - 250, 0.9, tt)
+            draw_samosa(cr, hx + 78, hy - 175, 0.85, tt)  # in his hand
 
         # the dog sprint
         if sh.get("dog"):

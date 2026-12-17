@@ -1,0 +1,69 @@
+{
+  "slug": "dhurandhar-what-if-tea-puppet",
+  "poster": "dhurandhar-cast.jpg",
+  "pad": 0.32,
+  "tail": 0.55,
+  "order": ["mustache", "suit", "hero", "olive", "oldman", "woman", "blue"],
+  "beats": [
+    {
+      "say": "What if the man they were hunting came home for tea?",
+      "caption": "What if he came home for tea?",
+      "min": 4.0,
+      "camera": {"cx": 570, "cy": 900, "z": 1.0, "z1": 1.1, "whip": 0.10},
+      "cast": {"hero": {"type": "slide", "dx": -90, "dy": 0, "dur": 0.45},
+               "blue": {"type": "pop", "amp": 0.07, "at": 1.15}},
+      "hits": [1.15]
+    },
+    {
+      "say": "Boots by the door. Rifle on the wall.",
+      "caption": "Rifle on the wall",
+      "sfx": "THUD",
+      "sfx_at": 0.4,
+      "min": 2.7,
+      "camera": {"cx": 874, "cy": 1130, "z": 1.55, "z1": 1.64, "whip": 0.12},
+      "cast": {"woman": {"type": "shake", "amp": 9, "freq": 15, "decay": 6, "at": 0.4},
+               "hero": {"type": "rot", "deg": 1.2, "at": 0.4}},
+      "hits": [0.4]
+    },
+    {
+      "say": "Two cups on the table. One of them still warm.",
+      "caption": "Two cups. One warm.",
+      "min": 3.3,
+      "camera": {"cx": 339, "cy": 1082, "z": 1.85, "z1": 1.96, "whip": 0.10},
+      "cast": {"oldman": {"type": "bob", "amp": 11, "freq": 1.3, "at": 0.1},
+               "woman": {"type": "pop", "amp": 0.04, "at": 0.9}},
+      "hits": []
+    },
+    {
+      "say": "He asks, very politely, who else is home.",
+      "caption": "Who else is home?",
+      "min": 2.9,
+      "camera": {"cx": 934, "cy": 473, "z": 1.9, "z1": 2.0, "whip": 0.13},
+      "cast": {"suit": {"type": "rot", "deg": 2.6, "at": 0.3},
+               "olive": {"type": "shake", "amp": 6, "freq": 12, "decay": 7, "at": 0.3}},
+      "hits": [0.3]
+    },
+    {
+      "say": "Nobody answers. The kettle does.",
+      "caption": "Nobody answers.",
+      "sfx": "TSSS",
+      "sfx_at": 0.5,
+      "min": 2.7,
+      "camera": {"cx": 911, "cy": 806, "z": 1.75, "z1": 1.86, "whip": 0.12},
+      "cast": {"olive": {"type": "shake", "amp": 10, "freq": 16, "decay": 6, "at": 0.5},
+               "suit": {"type": "pop", "amp": 0.05, "at": 0.5}},
+      "hits": [0.5]
+    },
+    {
+      "say": "Then the second chair moves.",
+      "caption": "Then the chair moves",
+      "sfx": "DUN DUN",
+      "sfx_at": 0.6,
+      "min": 4.3,
+      "camera": {"cx": 547, "cy": 1018, "cx1": 560, "z": 1.15, "z1": 1.55, "ramp": 1.0, "whip": 0.06},
+      "cast": {"hero": {"type": "shake", "amp": 7, "freq": 13, "decay": 5, "at": 0.6},
+               "mustache": {"type": "pop", "amp": 0.08, "at": 0.6}},
+      "hits": [0.6, 1.7]
+    }
+  ]
+}
